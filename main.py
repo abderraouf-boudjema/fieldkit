@@ -3,9 +3,10 @@ from os import cpu_count
 import psutil 
 import shutil
 import subprocess
-import platform
 import socket
 
+warnings = []
+#===========System Information==================
 print("Your system is: ", platform.system())
 print("Your machine is: ", platform.machine())
 print("Your node is: ", platform.node())
@@ -42,9 +43,27 @@ else:
 
 
 try:
-    ipAddr = socket.gethostbyname("google.com")
+    socket.gethostbyname("google.com")
     print("DNS: OK")
+    dns = 1
 
 except Exception as e: 
     print("DNS: FAIL", e)
+    dns = 0
+#==============================================
+# =============Warnings Check==================
+if ram.percent >= 90.0:
+    warnings.append('High Memory Usage!')
 
+if usage >= 90.0:
+    warnings.append('High Disk Usage!')
+if dns == 0:
+    warnings.append('DNS not Working!')
+
+if len(warnings) == 0:
+    print('No Warnings Found!')
+else:
+    for warning in warnings:
+        print(warning)
+
+===============================================        
