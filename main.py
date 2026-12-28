@@ -4,6 +4,7 @@ import psutil
 import shutil
 import subprocess
 import platform
+import socket
 
 print("Your system is: ", platform.system())
 print("Your machine is: ", platform.machine())
@@ -37,3 +38,13 @@ if result.returncode == 0:
     print('Internet: OK')
 else:
     print('Internet: FAIL')
+
+
+
+try:
+    ipAddr = socket.gethostbyname("google.com")
+    print("DNS: OK")
+
+except Exception as e: 
+    print("DNS: FAIL", e)
+
