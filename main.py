@@ -2,6 +2,8 @@ import platform
 from os import cpu_count
 import psutil 
 import shutil
+import subprocess
+import platform
 
 print("Your system is: ", platform.system())
 print("Your machine is: ", platform.machine())
@@ -23,4 +25,15 @@ with open("/proc/cpuinfo") as cpuinfo:
 
             break
 
+result = subprocess.run(
+        ["ping","-c","1","8.8.8.8"],
+        capture_output=True,
+        text=True,
+        timeout=5,
 
+)
+
+if result.returncode == 0:
+    print('Internet: OK')
+else:
+    print('Internet: FAIL')
