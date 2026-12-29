@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import socket
 import json 
+import core.network
+
 
 warnings = []
 #===========System Information==================
@@ -31,31 +33,9 @@ with open("/proc/cpuinfo") as cpuinfo:
 
             break
 
-result = subprocess.run(
-        ["ping","-c","1","8.8.8.8"],
-        capture_output=True,
-        text=True,
-        timeout=5,
 
-)
-
-if result.returncode == 0:
-    print('Internet: OK')
-    internet = "OK"
-else:
-    print('Internet: FAIL')
-    internet = "FAIL"
-
-
-
-try:
-    socket.gethostbyname("google.com")
-    print("DNS: OK")
-    dns_status = "OK"
-
-except Exception as e: 
-    print("DNS: FAIL", e)
-    dns_status = "FAIL"
+internet = core.network.check_ping()
+dns_status = core.network.check_dns()
 
 #==============================================
 # =============Warnings Check==================
