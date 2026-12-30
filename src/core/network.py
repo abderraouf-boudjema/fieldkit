@@ -10,8 +10,8 @@ def check_dns():
         dns_status = "FAIL"
     return dns_status
 
-answer_dns= check_dns()
-print("The check_dns() function gave back", answer_dns)
+#answer_dns= check_dns()
+#print("The check_dns() function gave back", answer_dns)
 
 def check_ping():
 
@@ -28,5 +28,5 @@ def check_ping():
     else:
         return "FAIL"
 
-answer_ping = check_ping()
-print("The check_ping() function gave back", answer_ping)
+#answer_ping = check_ping()
+#print("The check_ping() function gave back", answer_ping)

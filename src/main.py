@@ -6,66 +6,29 @@ import subprocess
 import socket
 import json 
 import core.network
+import core.system
+from diagnostics.health import check_health
 
-
-warnings = []
-#===========System Information==================
-print("Your system is: ", platform.system())
-print("Your machine is: ", platform.machine())
-print("Your node is: ", platform.node())
-print("The number of CPU logical cores is: ",cpu_count())
-cpu_usage = psutil.cpu_percent(interval=1)
-print("CPU usage (%): ", cpu_usage)
-ram = psutil.virtual_memory()
-print("RAM usage (%): ", ram.percent)
-disk = shutil.disk_usage("/")
-usage = (disk.used*100)/disk.total
-print('Disk usage (%): ',round(usage,1))
-
-cpu_info = "Unknown"
-with open("/proc/cpuinfo") as cpuinfo:
-    
-    for info in cpuinfo: 
-        if info.startswith('model name'):
-            inf = info.split(":")
-            cpu_info = inf[1].strip()
-            print("Your CPU model is: ", cpu_info)
-
-            break
-
-
+system = core.system.get_system()
+machine = core.system.get_machine()
+node = core.system.get_node()
+cores = core.system.get_cores()
+cpu_percent = core.system.get_cpu_percent()
+ram_percent = core.system.get_ram_percent()
+disk_percent = core.system.get_disk_percent()
+cpu_info = core.system.get_cpu_info()
 internet = core.network.check_ping()
 dns_status = core.network.check_dns()
 
-#==============================================
-# =============Warnings Check==================
-if ram.percent >= 90.0:
-    warnings.append('High Memory Usage!')
-
-if usage >= 90.0:
-    warnings.append('High Disk Usage!')
-
-if dns_status == "FAIL":
-    warnings.append('DNS not Working!')
-
-if internet == "FAIL":
-    warnings.append('Internet not working!')
-
-if len(warnings) == 0:
-    print('No Warnings Found!')
-else:
-    for warning in warnings:
-        print(warning)
-
-#===============================================
+warnings = check_health(ram_percent, disk_percent, internet, dns_status)
 
 report = {
-        "system": platform.system(),
-        "ram_percent": ram.percent,
-        "disk_usage": round(usage,1),
+        "system": system,
+        "ram_percent": ram_percent,
+        "disk_usage": disk_percent,
         "warnings" : warnings,
         "cpu_model": cpu_info,
-        "cpu_percent": cpu_usage,
+        "cpu_percent": cpu_percent,
         "dns": dns_status,
         "internet": internet,
 }
