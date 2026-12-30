@@ -20,7 +20,7 @@ cpu_info = core.system.get_cpu_info()
 internet = core.network.check_ping()
 dns_status = core.network.check_dns()
 
-warnings = check_health(ram_percent, disk_percent, internet, dns_status)
+warnings = check_health(ram_percent, disk_percent, cpu_percent, internet, dns_status)
 
 report = {
         "system": system,
